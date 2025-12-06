@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-950 text-slate-100 antialiased;
+  }
+}
+
+@layer components {
+  .tool-card {
+    @apply bg-slate-900/80 rounded-3xl p-6 shadow-xl border border-slate-700/70
+      hover:border-neon-blue/80 hover:shadow-neon-soft
+      transition-all duration-300 ease-out
+      hover:-translate-y-1 hover:scale-[1.015]
+      relative overflow-hidden;
+  }
+
+  .tool-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    opacity: 0;
+    background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.38), transparent 55%),
+      radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.38), transparent 55%);
+    transition: opacity 300ms ease-out;
+    z-index: -1;
+  }
+
+  .tool-card:hover::before {
+    opacity: 1;
+  }
+  
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2
+      rounded-2xl px-6 py-2.5 text-sm font-semibold
+      bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-purple
+      text-slate-950 shadow-neon-soft
+      transition-all duration-200 ease-out
+      hover:shadow-neon-strong hover:-translate-y-0.5 hover:scale-[1.02]
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan/80
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+      rounded-2xl px-5 py-2 text-sm font-medium
+      bg-slate-900/80 text-slate-100 border border-slate-700/80
+      hover:border-neon-cyan/70 hover:text-neon-cyan
+      transition-all duration-200 ease-out;
+  }
+  
+  .input-field {
+    @apply w-full bg-slate-900/80 border border-slate-700 rounded-2xl px-4 py-2.5
+      text-slate-100 placeholder-slate-500
+      focus:outline-none focus:ring-2 focus:ring-neon-cyan/80 focus:border-transparent
+      transition-shadow duration-200;
+  }
+  
+  .result-card {
+    @apply bg-slate-900/80 rounded-2xl p-4 border border-slate-700 mt-4;
+  }
+  
+  .risk-high {
+    @apply text-danger-400 border-danger-500;
+  }
+  
+  .risk-medium {
+    @apply text-yellow-400 border-yellow-500;
+  }
+  
+  .risk-low {
+    @apply text-success-400 border-success-500;
+  }
+
+  .glass-panel {
+    @apply bg-slate-900/70 border border-slate-700/60 backdrop-blur-xl rounded-3xl;
+  }
+
+  .sandbox-chip {
+    @apply pointer-events-none inline-flex items-center gap-2 rounded-2xl border border-slate-700/80
+      bg-slate-900/80 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.25em]
+      text-neon-cyan mix-blend-screen shadow-neon-soft;
+  }
+
+  .sandbox-chip span:last-child {
+    @apply font-mono text-[0.7rem] tracking-normal text-slate-100;
+  }
+
+  .sandbox-hash {
+    animation: sandbox-glitch 2.4s steps(2) infinite;
+  }
+
+  .sandbox-file {
+    animation: sandbox-glitch 3.2s steps(2) infinite reverse;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background-image: linear-gradient(
+        120deg,
+        rgba(56, 189, 248, 0.18),
+        rgba(45, 212, 191, 0.16),
+        rgba(129, 140, 248, 0.22)
+      );
+  }
+
+  .hero-grid-overlay {
+    background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.18) 1px, transparent 0);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+  }
+
+  .scroll-fade-up {
+    @apply opacity-0 translate-y-6 scale-[0.97] blur-[1px]
+      transition-all duration-500 ease-out;
+    transition-delay: var(--sr-delay, 0ms);
+  }
+
+  .scroll-fade-up.visible {
+    @apply opacity-100 translate-y-0 scale-100 blur-0;
+  }
+
+  .sandbox-flow {
+    animation: sandbox-flow 5s ease-in-out infinite alternate;
+  }
+
+  .sandbox-packet {
+    @apply absolute left-0 h-1.5 w-1.5 rounded-full bg-neon-cyan shadow-neon-soft;
+    animation: sandbox-packet linear infinite;
+    animation-duration: var(--packet-duration, 6s);
+  }
+}
+
+@keyframes sandbox-flow {
+  0% {
+    transform: translateX(-6%);
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(6%);
+    opacity: 0.5;
+  }
+}
+
+@keyframes sandbox-glitch {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-1px);
+  }
+  40% {
+    transform: translateX(1px);
+  }
+  60% {
+    transform: translateX(-0.5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sandbox-packet {
+  0% {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
